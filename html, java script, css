@@ -1,0 +1,86 @@
+The HTML (tricolourFlag.html)
+This file defines the structure. We use a container for the flag and three div elements for the stripes.
+<template>
+    <lightning-card title="Indian Tricolour" icon-name="custom:custom1">
+        <div class="flag-container">
+            <div class="stripe saffron"></div>
+            
+<div class="stripe white">
+                <svg viewBox="0 0 100 100" class="chakra">
+                    <circle cx="50" cy="50" r="45" stroke="#000080" stroke-width="2" fill="none" />
+                    <g class="spokes">
+                        <template for:each={spokes} for:item="spoke">
+<line key={spoke.id} x1="50" y1="50" x2="50" y2="5" 
+                                  stroke="#000080" stroke-width="1" 
+                                  transform={spoke.transform} />
+                        </template>
+                    </g>
+                </svg>
+            </div>
+ <div class="stripe green"></div>
+        </div>
+    </lightning-card>
+</template>
+
+
+
+2. The JavaScript (tricolourFlag.js)
+In a professional LWC, we calculate the spoke rotations dynamically to keep the HTML clean.
+import { LightningElement } from 'lwc';
+
+export default class TricolourFlag extends LightningElement {
+ // Generate an array for 24 spokes with rotation angles
+    get spokes() {
+        let spokeArray = [];
+        for (let i = 0; i < 24; i++) {
+            spokeArray.push({
+                id: i,
+                transform: rotate(${i * 15} 50 50) // 360/24 = 15 degrees each
+            });
+        }
+        return spokeArray;
+    }
+}
+
+3. The CSS (tricolourFlag.css)
+This is where the visual "professionalism" happens—using exact hex codes and responsive ratios.
+.flag-container {
+    width: 300px;
+height: 200px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    margin: 20px auto;
+}
+
+.stripe {
+    flex: 1; /* Ensures each stripe is exactly 1/3 of the height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+saffron {
+    background-color: #FF9933;
+}
+
+.white {
+    background-color: #FFFFFF;
+    position: relative;
+}
+
+.green {
+    background-color: #128807;
+}
+.chakra {
+    height: 90%; /* Keeps the chakra within the white stripe */
+}
+
+Key Differences from Java
+ * Declarative vs. Imperative: In Java, you "command" the computer to draw lines. In Salesforce/LWC, you "declare" what the UI should look like using HTML/CSS.
+ * SVG over Canvas: While LWC can use HTML5 Canvas, SVG is preferred for icons and flags because it scales perfectly without losing quality (lossless scaling).
+ * SLDS: In a real production environment, you would wrap this in a lightning-card to match the Salesforce Lightning Design System (SLDS).
+
+
+
+
+
