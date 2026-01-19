@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyGlow - Premium Beauty Products</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; }
+        header { background-color: #ff69b4; color: white; padding: 20px; text-align: center; }
+        nav { background-color: #333; color: white; padding: 10px; }
+        nav ul { list-style: none; padding: 0; text-align: center; }
+        nav li { display: inline; margin: 0 15px; }
+        nav a { color: white; text-decoration: none; }
+        .hero { background-image: url('https://source.unsplash.com/featured/?beauty'); background-size: cover; height: 400px; display: flex; align-items: center; justify-content: center; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .products { display: flex; flex-wrap: wrap; justify-content: center; padding: 20px; }
+        .product { background: white; margin: 10px; padding: 15px; width: 250px; box-shadow: 0 0 10px rgba(0,0,0,0.1); text-align: center; }
+        .product img { width: 100%; height: 200px; object-fit: cover; }
+        footer { background-color: #333; color: white; text-align: center; padding: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>BeautyGlow</h1>
+        <p>Your go-to for premium beauty products</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section id="home" class="hero">
+        <div>
+            <h2>Discover Radiant Beauty</h2>
+            <p>Shop our curated collection of skincare, makeup, and more.</p>
+            <a href="#products" style="background: white; color: #ff69b4; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Shop Now</a>
+        </div>
+    </section>
+    <section id="products" class="products">
+        <div class="product">
+            <img src="https://source.unsplash.com/featured/?skincare" alt="Skincare Product">
+            <h3>Hydrating Moisturizer</h3>
+            <p>$29.99</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://source.unsplash.com/featured/?makeup" alt="Makeup Product">
+            <h3>Matte Lipstick</h3>
+            <p>$15.99</p>
+            <button>Add to Cart</button>
+        </div>
+        <!-- Add more products as needed -->
+    </section>
+    <section id="about" style="padding: 20px; text-align: center;">
+        <h2>About Us</h2>
+        <p>At BeautyGlow, we believe in empowering your natural beauty with high-quality, cruelty-free products.</p>
+    </section>
+    <section id="contact" style="padding: 20px; text-align: center;">
+        <h2>Contact</h2>
+        <form>
+            <input type="text" placeholder="Name" required><br><br>
+            <input type="email" placeholder="Email" required><br><br>
+            <textarea placeholder="Message"></textarea><br><br>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    <footer>
+        <p>&copy; 2023 BeautyGlow. All rights reserved.</p>
+    </footer>
+</body>
+</html>
