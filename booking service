@@ -1,0 +1,22 @@
+// server.js
+const express = require('express');
+const mongoose = require('mongoose');
+const app = express();
+
+mongoose.connect('mongodb://localhost/hotelapp', { useNewUrlParser: true });
+
+const BookingSchema = new mongoose.Schema({
+  userId: String,
+  roomId: String,
+  checkIn: Date,
+  checkOut: Date,
+});
+
+const Booking = mongoose.model('Booking', BookingSchema);
+
+app.get('/api/bookings/:userId', async (req, res) => {
+  const bookings = await Booking.find({ userId: req.params.userId });
+  res.json(bookings);
+});
+
+app.listen(3000, () => console.log('Server running on port 3000'));
